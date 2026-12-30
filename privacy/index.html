@@ -3,63 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy · Rush/Drag</title>
-<meta name="description" content="How Rush/Drag handles your data: it works entirely on your device.">
+<title data-pt="Política de privacidade · Rush/Drag">Privacy policy · Rush/Drag</title>
+<meta name="description" data-pt="Como o Rush/Drag trata os seus dados: tudo acontece no seu aparelho." content="How Rush/Drag handles your data: it works entirely on your device.">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="../icon-dark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
+<script>
+/* A102: picks the language before the first paint: ?lang=, then the visitor's choice, then the browser's languages. */
+(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search).get('lang'), l = /^(pt|en)$/.test(q) ? q : null;
+  if (!l) try { l = localStorage.getItem('rd-lang'); } catch (e) {}
+  if (l !== 'pt' && l !== 'en') {
+    var n = navigator.languages || [navigator.language || 'en'];
+    l = n.some(function (x) { return /^pt\b/i.test(x); }) ? 'pt' : 'en';
+  }
+  window.rdLang = function (l) {
+    d.lang = l === 'pt' ? 'pt-BR' : 'en'; d.setAttribute('data-lang', l);
+    document.querySelectorAll('[data-pt]').forEach(function (e) {
+      var a = e.tagName === 'TITLE' ? null : e.tagName === 'META' ? 'content' : 'aria-label';
+      if (!e.hasAttribute('data-en')) e.setAttribute('data-en', a ? e.getAttribute(a) : e.textContent);
+      var v = e.getAttribute('data-' + l);
+      if (a) e.setAttribute(a, v); else e.textContent = v;
+    });
+  };
+  rdLang(l);
+})();
+</script>
+<script src="../lang.js" defer></script>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="../" aria-label="Rush/Drag home"><img class="icon" src="../icon-dark.svg" alt=""><img class="wm wm-dark" src="../wordmark-on-dark.svg" alt="Rush/Drag"></a>
-  <nav><a href="../">App</a><a href="../privacy/" aria-current="page">Privacy</a></nav>
+  <a class="brand" href="../" aria-label="Rush/Drag home" data-pt="Rush/Drag, início"><img class="icon" src="../icon-dark.svg" alt=""><img class="wm wm-dark" src="../wordmark-on-dark.svg" alt="Rush/Drag"></a>
+  <nav><a href="../">App</a><a href="../privacy/" aria-current="page"><span lang="en">Privacy</span><span lang="pt-BR">Privacidade</span></a><span class="lang" role="group" aria-label="Language" data-pt="Idioma"><button type="button" lang="en" data-set="en" aria-pressed="true">EN</button><button type="button" lang="pt-BR" data-set="pt" aria-pressed="false">PT</button></span></nav>
 </div></header>
 <main class="wrap narrow policy">
-  <span class="caps">Privacy policy</span>
-  <h1>Your playing stays on your device.</h1>
-  <p class="meta">Rush/Drag is an Android app by Punk Maple. Effective 18 November 2026.</p>
+  <span class="caps" lang="en">Privacy policy</span><span class="caps" lang="pt-BR">Política de privacidade</span>
+  <h1 lang="en">Your playing stays on your device.</h1><h1 lang="pt-BR">O que você toca fica no seu aparelho.</h1>
+  <p class="meta" lang="en">Rush/Drag is an Android app by Punk Maple. Effective 30 December 2026.</p>
+  <p class="meta" lang="pt-BR">O Rush/Drag é um app Android da Punk Maple. Em vigor desde 30 de dezembro de 2026.</p>
 
   <div class="summary">
-    <span class="caps">In short</span>
+    <span class="caps" lang="en">In short</span><span class="caps" lang="pt-BR">Em resumo</span>
     <ul>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No account</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No ads</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No analytics or tracking</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No internet access: the app doesn’t even ask for it</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sound is analysed on the device, as it arrives</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing reaches us unless you send us feedback</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">No account</span><span lang="pt-BR">Sem conta</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">No ads</span><span lang="pt-BR">Sem anúncios</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">No analytics or tracking</span><span lang="pt-BR">Sem analytics nem rastreamento</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">No internet access: the app doesn’t even ask for it</span><span lang="pt-BR">Sem acesso à internet: o app nem pede</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Sound is analysed on the device, as it arrives</span><span lang="pt-BR">O som é analisado no aparelho, na hora</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Nothing reaches us unless you send us feedback</span><span lang="pt-BR">Nada chega até nós, a não ser que você mande feedback</span></li>
     </ul>
   </div>
 
-  <h2>The microphone</h2>
-  <p>Rush/Drag listens through your device’s microphone to detect the tempo of your playing. The sound is analysed on the device, as it arrives. It is not sent anywhere.</p>
-  <p>While you are listening, the app keeps running in the background with a notification, so the tempo keeps being measured when the screen is off. It stops when you stop listening.</p>
+  <h2 lang="en">The microphone</h2>
+  <h2 lang="pt-BR">O microfone</h2>
+  <p lang="en">Rush/Drag listens through your device’s microphone to detect the tempo of your playing. The sound is analysed on the device, as it arrives. It is not sent anywhere.</p>
+  <p lang="pt-BR">O Rush/Drag ouve pelo microfone do aparelho para detectar o andamento do que você toca. O som é analisado no aparelho, na hora. Ele não é enviado para lugar nenhum.</p>
+  <p lang="en">While it listens, the app holds the last five minutes or so of sound in memory, so that SAVE can reach back. That sound becomes a file only if you save a clip or record.</p>
+  <p lang="pt-BR">Enquanto ouve, o app mantém na memória mais ou menos os últimos cinco minutos de som, para o SALVAR poder voltar no tempo. Esse som só vira arquivo se você salvar um clip ou gravar.</p>
+  <p lang="en">When you leave the app or the screen turns off, the microphone closes. It stays open in two cases: while you are recording with REC, or if you turn on “Keep listening” in Settings, which is off to start with. Then a notification shows that the app is listening, until you stop it.</p>
+  <p lang="pt-BR">Quando você sai do app ou a tela apaga, o microfone fecha. Ele só continua aberto em dois casos: enquanto você grava com o REC, ou se você ligar “Manter ouvindo” nas Configurações, que vem desligado. Aí uma notificação mostra que o app está ouvindo, até você parar.</p>
 
-  <h2>What is stored, and where</h2>
+  <h2 lang="en">What is stored, and where</h2>
+  <h2 lang="pt-BR">O que fica guardado, e onde</h2>
   <ul class="plain">
-    <li><strong>Sessions</strong> you record keep their tempo curve, marks and tags in the app’s own storage. Their <strong>recorded audio</strong> goes to your device’s Download/RushDrag/sessions folder.</li>
-    <li><strong>Clips</strong> you save go to your device’s Download/RushDrag/captures folder, with their tempo data in the app’s own storage.</li>
-    <li><strong>Settings</strong> are stored on your device.</li>
+    <li lang="en"><strong>Sessions</strong> you record keep their tempo curve, marks and tags in the app’s own storage.</li><li lang="pt-BR">As <strong>sessões</strong> que você grava guardam a curva de andamento, as marcas e as tags no armazenamento do próprio app.</li>
+    <li lang="en"><strong>Clips</strong> you save keep their tempo data in the app’s own storage too.</li><li lang="pt-BR">Os <strong>clips</strong> que você salva também guardam os dados de andamento no armazenamento do próprio app.</li>
+    <li lang="en"><strong>Recorded audio</strong>, from sessions and clips, goes to your device’s Recordings/RushDrag folder (Music/RushDrag on Android 10 and 11). If the app can’t write there, it uses Download/RushDrag. Recordings made with older versions of the app are still in Download/RushDrag.</li><li lang="pt-BR">O <strong>áudio gravado</strong>, das sessões e dos clips, vai para a pasta Recordings/RushDrag do aparelho (Music/RushDrag no Android 10 e 11). Se o app não conseguir gravar ali, ele usa Download/RushDrag. As gravações feitas com versões antigas do app continuam em Download/RushDrag.</li>
+    <li lang="en"><strong>Settings</strong>, and what the app learns about your kit (numbers, not audio), are stored on your device.</li><li lang="pt-BR">As <strong>configurações</strong>, e o que o app aprende sobre a sua bateria (números, não áudio), ficam no aparelho.</li>
+    <li lang="en"><strong>History backup.</strong> Export saves your whole History in one .zip in the Download folder, with the recordings if you include them. The file is not encrypted: anyone who has it can open it. It stays on your device and goes only where you send it. Import reads only the .zip you pick.</li><li lang="pt-BR"><strong>Backup do Histórico.</strong> Exportar salva todo o seu Histórico num arquivo .zip na pasta Download, com as gravações se você incluir. O arquivo não é criptografado: quem tiver o arquivo consegue abrir. Ele fica no seu aparelho e só vai para onde você mandar. Importar lê só o .zip que você escolher.</li>
   </ul>
-  <p>You can see and delete everything in the Download/RushDrag folder with any file manager.</p>
-  <p>The app’s data is not included in Android backups. When you uninstall the app, Android may offer to keep its data, so a reinstall brings your History back. If you don’t keep it, uninstalling deletes everything in the app’s own storage. Audio in the Download/RushDrag folder stays until you delete it.</p>
+  <p lang="en">Other apps that you allow to read your files, such as a cloud backup app, can also see the audio, pictures and backups in those shared folders.</p>
+  <p lang="pt-BR">Outros apps que você autoriza a ler os seus arquivos, como um app de backup na nuvem, também podem ver o áudio, as imagens e os backups nessas pastas compartilhadas.</p>
 
-  <h2>Sharing and export</h2>
-  <p>When you export a session, its audio is saved to your device’s Music/Rush-Drag folder and its pictures to Pictures/Rush-Drag. When you share a session, a picture or a clip, it goes only where you send it, through Android’s share sheet.</p>
+  <h2 lang="en">Deleting</h2>
+  <h2 lang="pt-BR">Como apagar</h2>
+  <p lang="en">Deleting a session or a clip in History removes its audio and its tempo curve, marks and tags from the device. A small technical file with its tempo data, without audio, stays in the app’s own storage until you uninstall the app. You can also delete the audio, exported files and backups with any file manager.</p>
+  <p lang="pt-BR">Apagar uma sessão ou um clip no Histórico remove do aparelho o áudio, a curva de andamento, as marcas e as tags. Um pequeno arquivo técnico com os dados de andamento, sem áudio, fica no armazenamento do próprio app até você desinstalar. Você também pode apagar o áudio, os arquivos exportados e os backups com qualquer gerenciador de arquivos.</p>
+  <p lang="en">When you uninstall the app, Android may offer to keep its data, so a reinstall brings your History back. If you don’t keep it, uninstalling deletes everything in the app’s own storage. Recorded audio, exported files and History backups stay on your device until you delete them.</p>
+  <p lang="pt-BR">Ao desinstalar o app, o Android pode oferecer guardar os dados, e assim uma reinstalação traz o seu Histórico de volta. Se você não guardar, a desinstalação apaga tudo o que está no armazenamento do próprio app. O áudio gravado, os arquivos exportados e os backups do Histórico ficam no aparelho até você apagar.</p>
+  <p lang="en">The app’s data is not included in Android’s cloud backups. Some devices may still copy it when you move to a new device.</p>
+  <p lang="pt-BR">Os dados do app não entram nos backups do Android na nuvem. Alguns aparelhos ainda podem copiar esses dados quando você troca de aparelho.</p>
 
-  <h2>Feedback</h2>
-  <p>“Send feedback” opens Android’s share sheet, and you pick the app: your email app, WhatsApp or another one. The message already holds the app version and your device model, and, if you choose, your last clip. Nothing is sent until you press send in that app, and it goes through that app’s own service, under its own privacy policy.</p>
-  <p>We use what you send only to improve Rush/Drag. We don’t share it or sell it. Ask us and we will delete it.</p>
+  <h2 lang="en">Sharing and export</h2>
+  <h2 lang="pt-BR">Compartilhar e exportar</h2>
+  <p lang="en">When you export a session, its audio is saved to your device’s Music/Rush-Drag folder and its pictures to Pictures/Rush-Drag. When you share a session, a picture or a clip, it goes only where you send it, through Android’s share sheet.</p>
+  <p lang="pt-BR">Quando você exporta uma sessão, o áudio é salvo na pasta Music/Rush-Drag do aparelho e as imagens em Pictures/Rush-Drag. Quando você compartilha uma sessão, uma imagem ou um clip, ele vai só para onde você mandar, pela tela de compartilhamento do Android.</p>
 
-  <h2>Children</h2>
-  <p>Rush/Drag is not directed at children, and it collects no personal data from anyone.</p>
+  <!-- Feedback: on hold. To be rewritten once the feedback upload page is decided (P6, P8). Do not publish as is. -->
+  <h2 lang="en">Feedback</h2>
+  <h2 lang="pt-BR">Feedback</h2>
+  <p lang="en">“Send feedback” opens Android’s share sheet, and you pick the app: your email app, WhatsApp or another one. The message already holds the app version and your device model, and, if you choose, your last clip. Nothing is sent until you press send in that app, and it goes through that app’s own service, under its own privacy policy.</p>
+  <p lang="pt-BR">“Enviar feedback” abre a tela de compartilhamento do Android, e você escolhe o app: o seu e-mail, o WhatsApp ou outro. A mensagem já vem com a versão do app e o modelo do aparelho e, se você quiser, o seu último clip. Nada é enviado até você tocar em enviar nesse app, e ele segue pelo serviço desse app, sob a política de privacidade dele.</p>
+  <p lang="en">We use what you send only to improve Rush/Drag. We don’t share it or sell it. Ask us and we will delete it.</p>
+  <p lang="pt-BR">Usamos o que você manda só para melhorar o Rush/Drag. Não compartilhamos nem vendemos. Peça e a gente apaga.</p>
 
-  <h2>Changes</h2>
-  <p>If this policy changes, the new version will be published on this page with a new date.</p>
+  <h2 lang="en">Children</h2>
+  <h2 lang="pt-BR">Crianças</h2>
+  <p lang="en">Rush/Drag is not directed at children. The app itself collects no personal data: the only thing that reaches us is what you choose to send as feedback.</p>
+  <p lang="pt-BR">O Rush/Drag não é voltado para crianças. O app em si não coleta dados pessoais: só chega até nós o que você decide mandar como feedback.</p>
 
-  <h2>Contact</h2>
+  <h2 lang="en">Changes</h2>
+  <h2 lang="pt-BR">Mudanças</h2>
+  <p lang="en">If this policy changes, the new version will be published on this page with a new date.</p>
+  <p lang="pt-BR">Se esta política mudar, a nova versão será publicada nesta página com uma nova data.</p>
+
+  <h2 lang="en">Contact</h2>
+  <h2 lang="pt-BR">Contato</h2>
   <p><a href="mailto:rushdrag@sl.punkmaple.com">rushdrag@sl.punkmaple.com</a></p>
 </main>
 <footer><div class="wrap">
-  <span>Rush/Drag · by Punk Maple</span>
-  <span><a href="../privacy/">Privacy policy</a> · <a href="mailto:rushdrag@sl.punkmaple.com">rushdrag@sl.punkmaple.com</a></span>
+  <span>Rush/Drag · <span lang="en">by</span><span lang="pt-BR">por</span> Punk Maple</span>
+  <span><a href="../privacy/"><span lang="en">Privacy policy</span><span lang="pt-BR">Política de privacidade</span></a> · <a href="mailto:rushdrag@sl.punkmaple.com">rushdrag@sl.punkmaple.com</a></span>
 </div></footer>
 </body>
 </html>

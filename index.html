@@ -3,53 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rush/Drag · a live tempo tracker for drummers</title>
-<meta name="description" content="Rush/Drag listens to your kit and shows, while you play, whether you are rushing or dragging. Android, in testing.">
+<title data-pt="Rush/Drag · medidor de andamento ao vivo para bateristas">Rush/Drag · a live tempo tracker for drummers</title>
+<meta name="description" data-pt="O Rush/Drag ouve a sua bateria e mostra, enquanto você toca, se está correndo ou arrastando. Android, em teste." content="Rush/Drag listens to your kit and shows, while you play, whether you are rushing or dragging. Android, in testing.">
 <meta name="theme-color" content="#08090a">
 <link rel="icon" href="icon-dark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>
+/* A102: picks the language before the first paint: ?lang=, then the visitor's choice, then the browser's languages. */
+(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search).get('lang'), l = /^(pt|en)$/.test(q) ? q : null;
+  if (!l) try { l = localStorage.getItem('rd-lang'); } catch (e) {}
+  if (l !== 'pt' && l !== 'en') {
+    var n = navigator.languages || [navigator.language || 'en'];
+    l = n.some(function (x) { return /^pt\b/i.test(x); }) ? 'pt' : 'en';
+  }
+  window.rdLang = function (l) {
+    d.lang = l === 'pt' ? 'pt-BR' : 'en'; d.setAttribute('data-lang', l);
+    document.querySelectorAll('[data-pt]').forEach(function (e) {
+      var a = e.tagName === 'TITLE' ? null : e.tagName === 'META' ? 'content' : 'aria-label';
+      if (!e.hasAttribute('data-en')) e.setAttribute('data-en', a ? e.getAttribute(a) : e.textContent);
+      var v = e.getAttribute('data-' + l);
+      if (a) e.setAttribute(a, v); else e.textContent = v;
+    });
+  };
+  rdLang(l);
+})();
+</script>
+<script src="lang.js" defer></script>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="" aria-label="Rush/Drag home"><img class="icon" src="icon-dark.svg" alt=""><img class="wm wm-dark" src="wordmark-on-dark.svg" alt="Rush/Drag"></a>
-  <nav><a href="" aria-current="page">App</a><a href="privacy/">Privacy</a></nav>
+  <a class="brand" href="" aria-label="Rush/Drag home" data-pt="Rush/Drag, início"><img class="icon" src="icon-dark.svg" alt=""><img class="wm wm-dark" src="wordmark-on-dark.svg" alt="Rush/Drag"></a>
+  <nav><a href="" aria-current="page">App</a><a href="privacy/"><span lang="en">Privacy</span><span lang="pt-BR">Privacidade</span></a><span class="lang" role="group" aria-label="Language" data-pt="Idioma"><button type="button" lang="en" data-set="en" aria-pressed="true">EN</button><button type="button" lang="pt-BR" data-set="pt" aria-pressed="false">PT</button></span></nav>
 </div></header>
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="pill"><span class="dot"></span>Android · in testing</span>
-      <h1 style="margin-top:18px">Were you rushing or were you dragging?</h1>
-      <p class="lead">Rush/Drag listens to your kit through your device’s microphone and shows your tempo while you play, big enough to read from the drum stool.</p>
-      <a class="button" href="mailto:rushdrag@sl.punkmaple.com?subject=I%27d%20like%20to%20test%20Rush%2FDrag">Join the test</a>
+      <span class="pill"><span class="dot"></span><span lang="en">Android · in testing</span><span lang="pt-BR">Android · em teste</span></span>
+      <h1 style="margin-top:18px" lang="en">Were you rushing or were you dragging?</h1><h1 style="margin-top:18px" lang="pt-BR">Você correu ou arrastou?</h1>
+      <p class="lead" lang="en">Rush/Drag listens to your kit through your device’s microphone and shows your tempo while you play, big enough to read from the drum stool.</p><p class="lead" lang="pt-BR">O Rush/Drag ouve a sua bateria pelo microfone do aparelho e mostra o seu andamento enquanto você toca, grande o bastante para ler do banco.</p>
+      <a class="button" href="mailto:rushdrag@sl.punkmaple.com?subject=I%27d%20like%20to%20test%20Rush%2FDrag" lang="en">Join the test</a><a class="button" href="mailto:rushdrag@sl.punkmaple.com?subject=Quero%20testar%20o%20Rush%2FDrag" lang="pt-BR">Quero testar</a>
     </div>
-    <div class="readout" aria-label="Example: 130 BPM, rushing by 5">
+    <div class="readout" role="group" aria-label="Example: 130 BPM, rushing by 5" data-pt="Exemplo: 130 BPM, correndo 5">
       <div class="bpm">130</div>
-      <div class="state"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z" fill="currentColor"/></svg>RUSHING +5</div>
-      <svg class="curve" viewBox="0 0 380 140" role="img" aria-label="A tempo curve that stays near 125 BPM, then rises to 130"><rect x="0" y="56.0" width="380" height="28.0" fill="var(--on)" fill-opacity=".1"/><line x1="0" x2="380" y1="70.0" y2="70.0" stroke="var(--on)" stroke-width="2" stroke-dasharray="6 6"/><path d="M0.0 75.1L2.1 77.5L4.2 78.1L6.3 80.2L8.4 82.9L10.6 83.4L12.7 80.4L14.8 78.2L16.9 76.3L19.0 78.0L21.1 77.6L23.2 78.9L25.3 80.9L27.4 83.3" stroke="var(--on)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M27.4 83.3L29.6 85.0" stroke="var(--drag)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M29.6 85.0L31.7 82.0L33.8 79.7L35.9 77.4L38.0 75.3L40.1 77.1L42.2 78.2L44.3 77.2L46.4 75.5L48.6 73.0L50.7 70.3L52.8 72.8L54.9 71.9L57.0 70.6L59.1 70.4L61.2 72.4L63.3 72.4L65.4 74.9L67.6 71.9L69.7 69.3L71.8 68.8L73.9 69.9L76.0 67.0L78.1 66.4L80.2 63.7L82.3 61.2L84.4 60.9L86.6 61.3L88.7 60.5L90.8 60.8L92.9 62.9L95.0 64.0L97.1 61.7L99.2 64.6L101.3 67.4L103.4 66.4L105.6 67.7L107.7 67.3L109.8 67.3L111.9 68.2L114.0 64.7L116.1 66.6L118.2 67.0L120.3 68.8L122.4 67.7L124.6 69.0L126.7 69.8L128.8 68.0L130.9 69.0L133.0 68.4L135.1 65.6L137.2 68.1L139.3 70.8L141.4 72.4L143.6 70.5L145.7 69.5L147.8 71.1L149.9 72.1L152.0 74.0L154.1 74.1L156.2 77.0L158.3 75.5L160.4 72.7L162.6 69.5L164.7 67.8L166.8 64.5L168.9 67.6L171.0 68.8L173.1 65.5L175.2 63.5L177.3 63.9L179.4 60.8L181.6 59.8L183.7 57.5L185.8 58.7L187.9 60.6L190.0 60.8L192.1 63.1L194.2 63.7L196.3 60.4L198.4 61.4L200.6 64.5L202.7 67.3L204.8 69.3L206.9 67.3L209.0 68.0L211.1 69.2L213.2 71.7L215.3 68.3L217.4 68.7L219.6 70.4L221.7 73.2L223.8 76.0L225.9 78.0L228.0 76.7L230.1 78.8L232.2 81.7L234.3 81.3L236.4 82.6L238.6 78.9L240.7 80.9L242.8 80.3L244.9 78.1L247.0 78.3L249.1 74.6L251.2 74.3L253.3 75.6L255.4 75.8L257.6 78.5L259.7 78.6L261.8 79.8L263.9 76.8L266.0 74.2L268.1 73.8L270.2 76.5L272.3 77.7L274.4 79.0L276.6 80.5L278.7 81.9L280.8 79.0L282.9 81.0L285.0 83.5L287.1 80.3L289.2 79.4L291.3 75.7L293.4 75.9L295.6 72.9L297.7 71.4L299.8 69.1L301.9 67.0L304.0 66.6L306.1 68.9L308.2 70.4L310.3 67.5L312.4 64.4L314.6 61.2L316.7 61.9L318.8 60.4L320.9 58.0L323.0 56.6" stroke="var(--on)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M323.0 56.6L325.1 54.1L327.2 53.5L329.3 52.0L331.4 50.4L333.6 51.5L335.7 48.3L337.8 44.8L339.9 47.2L342.0 43.7L344.1 40.2L346.2 38.7L348.3 41.3L350.4 38.2L352.6 40.2L354.7 36.7L356.8 35.2L358.9 37.7L361.0 39.5L363.1 38.2L365.2 37.3L367.3 35.2L369.4 32.0L371.6 33.4L373.7 36.3L375.8 33.1L377.9 35.9L380.0 33.0" stroke="var(--rush)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <div class="state"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z" fill="currentColor"/></svg><span lang="en">RUSHING +5</span><span lang="pt-BR">CORRENDO +5</span></div>
+      <svg class="curve" viewBox="0 0 380 140" role="img" aria-label="A tempo curve that stays near 125 BPM, then rises to 130" data-pt="Uma curva de andamento perto de 125 BPM que depois sobe para 130"><rect x="0" y="56.0" width="380" height="28.0" fill="var(--on)" fill-opacity=".1"/><line x1="0" x2="380" y1="70.0" y2="70.0" stroke="var(--on)" stroke-width="2" stroke-dasharray="6 6"/><path d="M0.0 75.1L2.1 77.5L4.2 78.1L6.3 80.2L8.4 82.9L10.6 83.4L12.7 80.4L14.8 78.2L16.9 76.3L19.0 78.0L21.1 77.6L23.2 78.9L25.3 80.9L27.4 83.3" stroke="var(--on)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M27.4 83.3L29.6 85.0" stroke="var(--drag)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M29.6 85.0L31.7 82.0L33.8 79.7L35.9 77.4L38.0 75.3L40.1 77.1L42.2 78.2L44.3 77.2L46.4 75.5L48.6 73.0L50.7 70.3L52.8 72.8L54.9 71.9L57.0 70.6L59.1 70.4L61.2 72.4L63.3 72.4L65.4 74.9L67.6 71.9L69.7 69.3L71.8 68.8L73.9 69.9L76.0 67.0L78.1 66.4L80.2 63.7L82.3 61.2L84.4 60.9L86.6 61.3L88.7 60.5L90.8 60.8L92.9 62.9L95.0 64.0L97.1 61.7L99.2 64.6L101.3 67.4L103.4 66.4L105.6 67.7L107.7 67.3L109.8 67.3L111.9 68.2L114.0 64.7L116.1 66.6L118.2 67.0L120.3 68.8L122.4 67.7L124.6 69.0L126.7 69.8L128.8 68.0L130.9 69.0L133.0 68.4L135.1 65.6L137.2 68.1L139.3 70.8L141.4 72.4L143.6 70.5L145.7 69.5L147.8 71.1L149.9 72.1L152.0 74.0L154.1 74.1L156.2 77.0L158.3 75.5L160.4 72.7L162.6 69.5L164.7 67.8L166.8 64.5L168.9 67.6L171.0 68.8L173.1 65.5L175.2 63.5L177.3 63.9L179.4 60.8L181.6 59.8L183.7 57.5L185.8 58.7L187.9 60.6L190.0 60.8L192.1 63.1L194.2 63.7L196.3 60.4L198.4 61.4L200.6 64.5L202.7 67.3L204.8 69.3L206.9 67.3L209.0 68.0L211.1 69.2L213.2 71.7L215.3 68.3L217.4 68.7L219.6 70.4L221.7 73.2L223.8 76.0L225.9 78.0L228.0 76.7L230.1 78.8L232.2 81.7L234.3 81.3L236.4 82.6L238.6 78.9L240.7 80.9L242.8 80.3L244.9 78.1L247.0 78.3L249.1 74.6L251.2 74.3L253.3 75.6L255.4 75.8L257.6 78.5L259.7 78.6L261.8 79.8L263.9 76.8L266.0 74.2L268.1 73.8L270.2 76.5L272.3 77.7L274.4 79.0L276.6 80.5L278.7 81.9L280.8 79.0L282.9 81.0L285.0 83.5L287.1 80.3L289.2 79.4L291.3 75.7L293.4 75.9L295.6 72.9L297.7 71.4L299.8 69.1L301.9 67.0L304.0 66.6L306.1 68.9L308.2 70.4L310.3 67.5L312.4 64.4L314.6 61.2L316.7 61.9L318.8 60.4L320.9 58.0L323.0 56.6" stroke="var(--on)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M323.0 56.6L325.1 54.1L327.2 53.5L329.3 52.0L331.4 50.4L333.6 51.5L335.7 48.3L337.8 44.8L339.9 47.2L342.0 43.7L344.1 40.2L346.2 38.7L348.3 41.3L350.4 38.2L352.6 40.2L354.7 36.7L356.8 35.2L358.9 37.7L361.0 39.5L363.1 38.2L365.2 37.3L367.3 35.2L369.4 32.0L371.6 33.4L373.7 36.3L375.8 33.1L377.9 35.9L380.0 33.0" stroke="var(--rush)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
     </div>
   </section>
 
-  <h2>What it does</h2>
+  <h2 lang="en">What it does</h2><h2 lang="pt-BR">O que ele faz</h2>
   <div class="features">
-    <div class="card"><h3>Target</h3><p>Set a tempo and see at a glance whether you’re rushing or dragging, and by how much.</p></div>
-    <div class="card"><h3>Follow</h3><p>Nothing to set. The app follows you and shows where the tempo drifts.</p></div>
-    <div class="card"><h3>Click</h3><p>Play with a click in your headphones. The pocket bar shows whether you sit ahead, on top, in the pocket, laid back or behind.</p></div>
-    <div class="card"><h3>History</h3><p>Record the rehearsal and look back: every take’s tempo curve, marks for songs, tags for bands and classes, and playback against a click.</p></div>
+    <div class="card"><h3 lang="en">Target</h3><h3 lang="pt-BR">Meta</h3><p lang="en">Set a tempo and see at a glance whether you’re rushing or dragging, and by how much.</p><p lang="pt-BR">Defina um andamento e veja de relance se você está correndo ou arrastando, e quanto.</p></div>
+    <div class="card"><h3 lang="en">Follow</h3><h3 lang="pt-BR">Seguir</h3><p lang="en">Nothing to set. The app follows you and shows where the tempo drifts.</p><p lang="pt-BR">Nada para configurar. O app segue você e mostra onde o andamento escapa.</p></div>
+    <div class="card"><h3 lang="en">Click</h3><h3 lang="pt-BR">Clique</h3><p lang="en">Play with a click in your headphones. The pocket bar shows whether you sit ahead, on top, in the pocket, laid back or behind.</p><p lang="pt-BR">Toque com um clique nos fones. A barra de pocket mostra se você está adiantado, à frente, no pocket, atrás ou atrasado.</p></div>
+    <div class="card"><h3 lang="en">History</h3><h3 lang="pt-BR">Histórico</h3><p lang="en">Record the rehearsal and look back: every take’s tempo curve, marks for songs, tags for bands and classes, and playback against a click.</p><p lang="pt-BR">Grave o ensaio e reveja depois: a curva de andamento de cada take, marcas para as músicas, tags para bandas e aulas, e reprodução com clique.</p></div>
   </div>
 
   <section class="callout">
     <div>
-      <h2>Help us test it</h2>
-      <p>We’re running a closed test on Android with drummers on different phones and tablets. Tell us which one you play on and we’ll send you an invite.</p>
+      <h2 lang="en">Help us test it</h2><h2 lang="pt-BR">Ajude a testar</h2>
+      <p lang="en">We’re running a closed test on Android with drummers on different phones and tablets. Tell us which one you play on and we’ll send you an invite.</p><p lang="pt-BR">Estamos fazendo um teste fechado no Android com bateristas em vários celulares e tablets. Diga em qual você toca e a gente manda um convite.</p>
     </div>
-    <a class="button" href="mailto:rushdrag@sl.punkmaple.com?subject=I%27d%20like%20to%20test%20Rush%2FDrag">Email us</a>
+    <a class="button" href="mailto:rushdrag@sl.punkmaple.com?subject=I%27d%20like%20to%20test%20Rush%2FDrag" lang="en">Email us</a><a class="button" href="mailto:rushdrag@sl.punkmaple.com?subject=Quero%20testar%20o%20Rush%2FDrag" lang="pt-BR">Mande um e-mail</a>
   </section>
 </main>
 <footer><div class="wrap">
-  <span>Rush/Drag · by Punk Maple</span>
-  <span><a href="privacy/">Privacy policy</a> · <a href="mailto:rushdrag@sl.punkmaple.com">rushdrag@sl.punkmaple.com</a></span>
+  <span>Rush/Drag · <span lang="en">by</span><span lang="pt-BR">por</span> Punk Maple</span>
+  <span><a href="privacy/"><span lang="en">Privacy policy</span><span lang="pt-BR">Política de privacidade</span></a> · <a href="mailto:rushdrag@sl.punkmaple.com">rushdrag@sl.punkmaple.com</a></span>
 </div></footer>
 </body>
 </html>
